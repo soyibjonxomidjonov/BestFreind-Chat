@@ -20,6 +20,9 @@ AI-powered personal companion with long-term memory, built with FastAPI + LangGr
 
 
 
+## Project Structure
+
+```
 app/
 ├── ai/
 │   ├── chain.py      ← LangGraph pipeline
@@ -32,6 +35,7 @@ app/
 ├── schemas.py        ← Pydantic schemas
 ├── database.py       ← DB connection
 └── config.py         ← settings
+```
 
 
 
