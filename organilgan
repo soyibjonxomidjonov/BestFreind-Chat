@@ -1,0 +1,23 @@
+
+Yangi usul bu requirements ni to'g'ridan to'g'ri parallel ravishda o'rnatishdir. Buning uchun avval `uv` paketini o'rnatish kerak:
+pip install uv
+
+uv pip install -r requirements.txt
+
+
+Migratsiyalar uchun
+
+alembic revision --autogenerate -m "migratsiya haqida ma'lumot"
+alembic upgrade head
+
+Django:                          FastAPI:
+python manage.py makemigrations  =  alembic revision --autogenerate
+python manage.py migrate         =  alembic upgrade head
+
+Majburiy to'xtatish uchun:
+Stop-Process -Name "python" -Force
+
+
+Kontainer ichida migratsiyalarni olib borish
+docker-compose exec web alembic revision --autogenerate -m "cascade_fix"
+docker-compose exec web alembic upgrade head
